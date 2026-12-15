@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { SECTION_IDS } from "@/lib/constants";
-import { FlowerIcon } from "@/components/icons/SocialIcons";
 
 const CAL_USERNAME = process.env.NEXT_PUBLIC_CAL_USERNAME;
 

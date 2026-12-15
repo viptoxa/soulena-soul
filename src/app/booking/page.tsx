@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Availability — Soulena Soul | Phuket",
   description:
     "See when Soulena's beach, private and online sessions are open, and book a time that suits you.",
+  alternates: { canonical: "/booking" },
 };
 
 /*

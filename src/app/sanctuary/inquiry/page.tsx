@@ -3,6 +3,9 @@ import InquiryForm from "@/components/InquiryForm";
 
 export const metadata: Metadata = {
   title: "Sanctuary Inquiry — Soul & Sound Sanctuary | Soulena Soul",
+  description:
+    "Plan a Soul & Sound Sanctuary experience: tell Soulena about your celebration, group size and location, and send it straight to her on WhatsApp.",
+  alternates: { canonical: "/sanctuary/inquiry" },
 };
 
 const GOLD = "#c9a76a";

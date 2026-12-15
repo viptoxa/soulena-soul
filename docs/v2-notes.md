@@ -274,3 +274,26 @@ filename order — it is the frame beside -01's IMG_7279, and first in the list 
 near-twins would have opened the carousel side by side). Lanes are 7/7/7, every step was
 enumerated: no photo appears twice, none is skipped. **Keep `GALLERY_IMAGES` a multiple of
 three.** Nothing from her feedback is outstanding.
+
+## 2026-12-15 — QA pass (Soulena paused new requests; Anton asked for a sweep)
+
+Checked on prod: 9 routes 200; tsc and eslint clean (5 deliberate `<img>` warnings in
+PricingSection remain); all 13 Stripe links open live checkouts with the right product and
+THB price; Cal.com embed (`soulena.soul`) loads; 375px and 768px show no horizontal overflow,
+broken images or console errors on any page; home ships ~200 KB JS (br), 13 KB CSS, hero
+17-29 KB AVIF on phones. PageSpeed API was out of anonymous quota, so no Lighthouse score.
+
+| Fixed | Was |
+|---|---|
+| Header: inline nav from `lg`, burger below; phone number from `xl` | 768-1,023: CONTACT ran into the WhatsApp icon and Threads was cut by the screen edge. 1,024-1,072: the number wrapped to two lines and touched CONTACT |
+| `src/app/opengraph-image.jpg` (+ `.alt.txt`), cropped from `hero-v3-3` | No `og:image` anywhere, so WhatsApp/Instagram/Facebook link previews had no picture |
+| `metadataBase`, per-page `alternates.canonical` | No canonical URLs. Set per page, not in the layout: nested fields replace, so a layout canonical would have marked every page as `/` |
+| Unique descriptions on about, classes, pricing, payment, contact, inquiry | Six pages reused the home description |
+| `robots.ts`, `sitemap.ts` (from `ROUTES`) | Both 404 |
+| `not-found.tsx` with our buttons | Next's stock one-liner |
+| JSON-LD: `url`, `image`, `sameAs`, `priceRange` computed from `PRICING` | `priceRange` still said 400-7500 THB |
+| Removed 43 unreferenced images, 5 create-next-app SVGs, dead `ContactSection.tsx`, unused imports | `public/images` 23 MB → 15 MB. `instructor-v3.jpg` and `classes-hero-v3.jpg` kept as the one-line reverts |
+
+Not changed: heading levels skip (about 1→3, classes 2→4) — cosmetic for screen readers;
+`/payment` is reachable only by direct link (nothing in the nav points to it) but still works.
+A plain `not-found.tsx` can't export metadata in Next 16, so the 404 tab shows the site title.

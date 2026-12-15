@@ -3,6 +3,8 @@ import { Playfair_Display, Inter, Dancing_Script } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SITE } from "@/lib/constants";
+import { PRICING } from "@/lib/pricing";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -23,7 +25,12 @@ const dancing = Dancing_Script({
   display: "swap",
 });
 
+// The live domain. Every relative URL in metadata (canonical links, the share
+// image) resolves against it; without it they come out relative or missing.
+const SITE_URL = SITE.url;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Soulena Soul — Yoga & Movement Teacher | Phuket, Thailand",
   description:
     "Beach yoga classes, private sessions, sound healing, and mindful movement in Phuket, Thailand. Book your class with Soulena Soul.",
@@ -55,6 +62,11 @@ export const metadata: Metadata = {
   },
 };
 
+// Read off the live price list so the search listing can't drift from it
+// again: it said 400-7500 THB long after the duo 10-pack went to 17,000.
+const allPrices = PRICING.flatMap((family) => family.tiers.map((tier) => tier.priceTHB));
+const PRICE_RANGE = `${Math.min(...allPrices)}-${Math.max(...allPrices)} THB`;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
@@ -72,7 +84,10 @@ const jsonLd = {
     "@type": "Place",
     name: "Phuket, Thailand",
   },
-  priceRange: "400-7500 THB",
+  url: SITE_URL,
+  image: `${SITE_URL}/opengraph-image.jpg`,
+  sameAs: [SITE.instagram, SITE.threads],
+  priceRange: PRICE_RANGE,
 };
 
 export default function RootLayout({

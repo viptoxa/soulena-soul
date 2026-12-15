@@ -18,6 +18,9 @@ import {
 
 export const metadata: Metadata = {
   title: "Classes — Weekend Beach, Private & Wellness Events | Soulena Soul",
+  description:
+    "Weekend beach yoga and movement, private sessions for one to three people, group classes for hotels and wellness events, and the Soul & Sound Sanctuary in Phuket.",
+  alternates: { canonical: "/classes" },
 };
 
 const WEEKEND_BEACH: ClassDetailData = {

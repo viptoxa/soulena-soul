@@ -1,5 +1,6 @@
 export const SITE = {
   name: "Soulena Soul",
+  url: "https://soulenasoul.com",
   tagline: "Yoga and Movement Teacher",
   description:
     "I create a soft space to help you move better, build awareness, and reconnect with balance.",
