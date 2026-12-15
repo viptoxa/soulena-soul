@@ -297,3 +297,14 @@ broken images or console errors on any page; home ships ~200 KB JS (br), 13 KB C
 Not changed: heading levels skip (about 1→3, classes 2→4) — cosmetic for screen readers;
 `/payment` is reachable only by direct link (nothing in the nav points to it) but still works.
 A plain `not-found.tsx` can't export metadata in Next 16, so the 404 tab shows the site title.
+
+## 2026-12-16 — map tiles (`74f1e72`)
+
+CARTO's basemaps now need an API key: without one every tile is an "API KEY REQUIRED"
+watermark (checked by curl with and without a Referer), so the Phuket map on /classes and
+/contact showed an empty grid. Switched `PhuketMap` to OpenStreetMap's own tiles (no key; the
+attribution their usage policy asks for), muted by `.soulena-tiles` in `globals.css`. Labels
+are in Thai, as OSM draws local names. To get CARTO's English light map back: a free key
+(no account, commercial use free up to 1M requests a month) from carto.com/basemaps/apikey,
+then add it to the tile URL. Verified on prod: tiles load at the island view and after a
+click flies to zoom 13.
