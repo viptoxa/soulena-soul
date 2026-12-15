@@ -36,6 +36,10 @@ section[id] {
   font-family: var(--font-sans);
   background: var(--color-brand-cream);
 }
+/* OpenStreetMap's own tiles are bright; mute them towards the site's palette */
+.soulena-tiles {
+  filter: saturate(0.35) sepia(0.15) brightness(1.04) contrast(0.9);
+}
 .leaflet-bar a {
   color: var(--color-brand-olive);
   border-bottom-color: var(--color-brand-cream-dark) !important;

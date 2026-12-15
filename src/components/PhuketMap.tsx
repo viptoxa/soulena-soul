@@ -88,9 +88,14 @@ export default function PhuketMap({
       className="h-full w-full"
       style={{ background: "#f5f0e8" }}
     >
+      {/* CARTO's basemaps now need an API key: without one every tile is an
+          "API KEY REQUIRED" watermark (seen on prod 2026-12-16). OpenStreetMap's
+          own tiles need no key; their usage policy asks for the attribution
+          below. The soulena-tiles class mutes them (globals.css). */}
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        className="soulena-tiles"
       />
       {locations.map((loc, i) => (
         <Marker
