@@ -54,7 +54,9 @@ export default function GroupWellnessSection() {
               href={inquiryHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block rounded-full bg-brand-olive px-8 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-olive-dark"
+              /* The transparent 2px border makes it the height of Explore
+                 Packages / Check Availability, as she asked (2026-12-17). */
+              className="inline-block rounded-full border-2 border-transparent bg-brand-olive px-8 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-olive-dark"
             >
               Get in Touch
             </a>

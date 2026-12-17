@@ -78,12 +78,15 @@ export default function SanctuaryTeaser() {
           </p>
 
           <div className="mt-12 flex flex-wrap items-center gap-8">
-            <FlowerIcon className="h-11 w-11 shrink-0 lg:h-14 lg:w-14" style={{ color: GOLD }} />
+            {/* Her notes of 2026-12-17: the flower the size of the one above
+                "Class Pricing", and the button the height of Explore Packages /
+                Check Availability (2px transparent border, py-3, text-xs). */}
+            <FlowerIcon className="h-8 w-8 shrink-0" style={{ color: GOLD }} />
             <Link
               href={ROUTES.sanctuary}
-              className="inline-flex items-center gap-4 rounded-full bg-brand-olive px-10 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-olive-dark"
+              className="inline-flex items-center gap-3 rounded-full border-2 border-transparent bg-brand-olive px-8 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-olive-dark"
             >
-              Enter the Sanctuary <ArrowRightIcon className="h-3.5 w-[34px] shrink-0" />
+              Enter the Sanctuary <ArrowRightIcon className="h-3 w-[30px] shrink-0" />
             </Link>
           </div>
         </div>

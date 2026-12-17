@@ -49,7 +49,8 @@ export default function MeetInstructorSection() {
           </div>
           <Link
             href={ROUTES.about}
-            className="inline-flex items-center gap-2 mt-8 border-2 border-brand-olive text-brand-olive rounded-full px-7 py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-olive hover:text-white transition-colors"
+            /* A 1px frame, not 2px: she asked to "unbold the frame" (2026-12-17). */
+            className="inline-flex items-center gap-2 mt-8 border border-brand-olive text-brand-olive rounded-full px-7 py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-olive hover:text-white transition-colors"
           >
             Read More About Soulena <ArrowRightIcon className="h-3 w-[30px] shrink-0" />
           </Link>

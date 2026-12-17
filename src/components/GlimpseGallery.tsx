@@ -1,14 +1,16 @@
 import Image from "next/image";
 import { FlowerIcon } from "@/components/icons/SocialIcons";
 
-// "A glimpse into my working space" — the Canva composition weaves four
-// circles into an infinity/wave (low · high · low · high) while the title
-// sweeps over the top and curves back under the bottom.
+// "A glimpse into my working space": four circles woven into a wave
+// (low · high · low · high) under a straight title. The Canva had the title
+// sweeping round them; she preferred the phone's straight one (2026-12-17).
+// The tops are shares of the desktop box (1120 x 380): the upper circles touch
+// its top and the lower ones sit 90px down, keeping the weave of the old layout.
 const CIRCLES = [
-  { src: "/images/glimpse-v3-a.jpg", left: "5.8%", top: "40.3%" }, // jungle deck (lower)
-  { src: "/images/glimpse-v3-b.jpg", left: "27.2%", top: "16.1%" }, // reclining rest (upper)
-  { src: "/images/glimpse-v3-c.jpg", left: "48.7%", top: "40.3%" }, // sand practice (lower)
-  { src: "/images/glimpse-v3-d.jpg", left: "70.1%", top: "16.1%" }, // group by the sea (upper)
+  { src: "/images/glimpse-v3-a.jpg", left: "5.8%", top: "23.7%" }, // jungle deck (lower)
+  { src: "/images/glimpse-v3-b.jpg", left: "27.2%", top: "0%" }, // reclining rest (upper)
+  { src: "/images/glimpse-v3-c.jpg", left: "48.7%", top: "23.7%" }, // sand practice (lower)
+  { src: "/images/glimpse-v3-d.jpg", left: "70.1%", top: "0%" }, // group by the sea (upper)
 ];
 
 /** Her wording, set as widely spaced caps under the title (2026-09-09). */
@@ -19,40 +21,30 @@ function Hairline({ className = "" }: { className?: string }) {
   return <span aria-hidden className={`mx-auto block h-px w-full max-w-[1120px] bg-[#e9dcb4]/35 ${className}`} />;
 }
 
-const CREAM = "#e9dcb4";
-const arcText = {
-  fontFamily: "var(--font-serif)",
-  fontSize: "50px",
-  letterSpacing: "9px",
-} as const;
 
 export default function GlimpseGallery() {
   return (
     <section className="bg-[#7d7550] px-4 py-12 md:py-16 overflow-hidden">
       <Hairline className="mb-12 md:mb-16" />
 
-      {/* Desktop — circles woven into an infinity, title sweeping around */}
+      {/* Desktop. The title used to curve over the circles and back under
+          them; she asked for the computer to read like the phone (2026-12-17):
+          the same straight two-line title and tagline, then the four circles
+          in their low · high weave. */}
+      <div className="hidden text-center md:block">
+        <h2 className="font-serif text-5xl leading-tight text-[#e9dcb4] lg:text-[56px]">
+          A Glimpse Into
+          <br />
+          My Working Space
+        </h2>
+        <p className="mt-5 text-[13px] uppercase tracking-[0.42em] text-[#e9dcb4]/85 lg:text-[15px]">
+          {TAGLINE}
+        </p>
+      </div>
       <div
-        className="relative mx-auto hidden md:block w-full max-w-[1120px]"
-        style={{ aspectRatio: "1120 / 620" }}
+        className="relative mx-auto mt-12 hidden w-full max-w-[1120px] md:block"
+        style={{ aspectRatio: "1120 / 380" }}
       >
-        <svg viewBox="0 0 1120 620" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <defs>
-            <path id="gTop" d="M 110 340 A 400 400 0 0 1 810 210" fill="none" />
-            <path id="gBot" d="M 250 500 A 1100 1100 0 0 0 1050 500" fill="none" />
-          </defs>
-          <text fill={CREAM} style={arcText}>
-            <textPath href="#gTop" startOffset="50%" textAnchor="middle">
-              A GLIMPSE INTO
-            </textPath>
-          </text>
-          <text fill={CREAM} style={arcText}>
-            <textPath href="#gBot" startOffset="50%" textAnchor="middle">
-              MY WORKING SPACE
-            </textPath>
-          </text>
-        </svg>
-
         {CIRCLES.map((c) => (
           <div
             key={c.src}
@@ -65,10 +57,6 @@ export default function GlimpseGallery() {
 
         <FlowerIcon className="absolute -bottom-1 right-3 h-8 w-8 text-[#e9dcb4]" />
       </div>
-
-      <p className="mt-8 hidden text-center text-[13px] uppercase tracking-[0.42em] text-[#e9dcb4]/85 md:block lg:text-[15px]">
-        {TAGLINE}
-      </p>
 
       {/* Mobile — stacked title + a 2×2 grid. Four circles in one row only fit
           at ~110px each on a phone, which is too small to read the photos, so

@@ -42,7 +42,7 @@ export type ClassDetailData = {
 const PAPER = "#fefff8";
 const SAND = "#efe5d2";
 const BROWN = "#78584d";
-const SLATE = "#3a4e5d";
+const SLATE = "#3f4c54"; // one dark ink sitewide (2026-12-17); was #3a4e5d
 const GOLD = "#c9a34a";
 
 /*

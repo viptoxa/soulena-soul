@@ -49,8 +49,11 @@ export default function ClassesSection() {
         <div className="text-center mb-10 md:mb-12">
           {/* A step up from the 27px the other mobile section headings use —
               she asked for this one specifically to read larger on a phone. */}
-          <h2 className="font-serif text-[31px] md:text-4xl text-brand-charcoal uppercase tracking-wider">
-            Join My Classes
+          {/* "Join me on the mat", in caps: "a little more playful, not too
+              formal" (2026-12-17). It was "Join My Classes". The longer line
+              needs 8vw below 390px or "MAT" wraps alone on a 360px phone. */}
+          <h2 className="font-serif text-[min(31px,8vw)] md:text-4xl text-brand-charcoal uppercase tracking-wider text-balance">
+            Join Me on the Mat
           </h2>
         </div>
 
@@ -69,7 +72,7 @@ export default function ClassesSection() {
                 className={`object-cover transition duration-500 group-hover:scale-105 group-hover:brightness-110 ${card.position ?? "object-center"}`}
               />
               {/* Legibility gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/85 via-brand-charcoal/25 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2d2a26]/85 via-[#2d2a26]/25 to-transparent" />
 
               {/* Overlaid content */}
               <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col items-start gap-3 text-white">

@@ -153,8 +153,8 @@ that are hers to answer, below.
 
 ### ⏳ Waiting on her
 - **Testimonials.** She asked for the names unblurred and sent the originals,
-  but they carry full surnames (Paul Beaumont, Jana Noulton), an e-mail handle
-  (schuth.elisa) and Jana's face — and Paul & Sarah's consent was explicitly
+  but they carry full surnames (Paul's and Jana's), an e-mail handle
+  (Elisa's) and Jana's face — and Paul & Sarah's consent was explicitly
   "so long as no personal information is visible". Not done. The offer on the
   table: re-cut from her high-res files so they are crisp, first names open,
   surname/e-mail/avatar still covered.
@@ -190,7 +190,7 @@ Soulena reviewed the whole live site and approved it. She tested both forms hers
   as no personal information is visible", so their surname must remain hidden. Jana
   gave unconditional consent; Elisa/Felix and Tina's replies were never shown to us.
   `/about` therefore keeps `about-testi-{1,2,3}-r.jpg`, where surnames, the
-  `schuth.elisa` sender handle and Jana's profile photo are burned out of the JPEG
+  Elisa's sender handle and Jana's profile photo are burned out of the JPEG
   pixels (a CSS mask would have left the original fetchable at its own URL) and the
   originals are deleted from `public/`. Only first names are published, which is what
   Paul's condition requires. To restore a specific one anyway:
@@ -308,3 +308,49 @@ are in Thai, as OSM draws local names. To get CARTO's English light map back: a 
 (no account, commercial use free up to 1M requests a month) from carto.com/basemaps/apikey,
 then add it to the tile URL. Verified on prod: tiles load at the island view and after a
 click flies to zoom 13.
+
+## 2026-12-17: her "minor adjustments" PDF (8 pages, 15 items) and Drive folder
+
+Source: `Soulena Web 17-12-2026.PDF` plus her Drive folder (13 files: portrait, handwriting,
+coconut tree drawing, 6 India photos, 3 certificates). Checked on a production build at 1440
+and 390 (pay dialog also at 375 and 320).
+
+| Her ask | Done |
+|---|---|
+| Hero: move the flower icon 1 step down | `HeroSlider` avatar `mb-6`, icon `mb-3` |
+| Footer: "*For Weekend Beach Classes only" 1 step down | `Footer` note `mt-1 md:-mt-1` |
+| Home: thinner frame on "Read more about Soulena" | `border` (1px) instead of `border-2`. Her request overrides our outlined-button style here |
+| Classes: buttons of different heights | "Get in Touch" and "Enter the Sanctuary" get a transparent `border-2`: all six are 44px |
+| Classes: Sanctuary teaser icon same as the intro one | `h-8 w-8` like `ClassPricingIntro` |
+| Pay dialog: "PAY" title on one line on a phone; blue frame on the X | one line, sized to the dialog width (see the review pass below); focus goes to the dialog body (`tabIndex=-1`), the X keeps a ring only for keyboard users |
+| Drop-in palm a little bigger | `pkg-palm.png` is now her own coconut tree drawing, tightly cropped (the old file had empty padding), `maxWidthPx` 92 |
+| Sanctuary circle: "make it align" | Each line's letter-spacing set so SOUL &, SOUND, SANCTUARY and the longer small lines all measure the same (381px at 1440, 158.7px at 390); small lines 25% larger. Phone sizes are now exactly desktop x 78/52.2 |
+| Glimpse: PC like the mobile version | Curved SVG title dropped; the mobile h2 + tagline on desktop too, circles kept |
+| Inversion flower a bit bigger | `w-9 h-9` |
+| Sanctuary pearls: small pearl solid, in front | `sss-pearls.png` rebuilt: the big pearl's share taken out of the overlap, small pearl set to 100% |
+| Font colours: Gentle Words "the same color as MORE ABOUT ME"; Contact and Based in Phuket "not really the same color"; page 4 "black-black, black-brown or black-blue" | `--color-brand-charcoal` #2d2a26 → slate #3f4c54 (one token, easy to revert); the `SLATE` constants #3a4e5d → #3f4c54; package card titles #171512 → slate. Kept on purpose: Canva accents olive #635f46 (package family headings), brown #78584d (class detail labels), sage #8d8f82 (group heading), plum #7d2b52 (policies) |
+| About: new certifications text + certificate photos, "slide able" | List updated (Anuttara sub-line); new `CertificateSlider` (fade, arrows, dots, swipe, tap for fullscreen, Esc/arrow keys). Certificates show her full legal name, which she sent herself |
+| Contact: her sentence, portrait (PC + mobile), handwriting (PC only) | `ContactMapSection` header rebuilt; `contact-portrait.jpg`, `contact-handwriting.png` (ink cut out of her photo) |
+| Classes: "Join My Classes" → playful, all caps | "Join Me on the Mat" |
+| About gallery: 6 more photos | `about-gal-v3-22..27` (India course), 27 photos = 9 sets |
+
+Review pass before pushing (one code critic, one critic against her PDF), and what came of it:
+- Certificate lightbox: the image box painted over the close and previous buttons (no z-index),
+  so on a phone neither could be tapped. Fixed with `z-10`. Focus now moves to Close, Tab cycles
+  inside, focus returns to the card on close, and the caption is `aria-live`.
+- Pay dialog: the one-line title had shrunk below the card headings (17px against 18px). The
+  dialog is now 94vw with 16px side padding, the title is `min(22px, (94vw-32px)/18)` (18.6px at
+  390, one line from 320 to 414), and the card headings are 16px on a phone. The close button's
+  keyboard ring is now full opacity.
+- "Join Me on the Mat" is `min(31px, 8vw)` with `text-balance`, so "MAT" no longer wraps alone
+  at 360px.
+- Palm drawing: 80 to 92px (92x83, about the laptop drawing's area). Certificate 1's caption now
+  uses her list wording.
+- Removed the testimonial surnames and the sender handle from this file. They were committed in
+  `1e1ba7f`/`ed668cf` and are still in the public history.
+- Not changed: on a phone the footer nav leaves a "|" at the end of its first row. This dates from
+  2026-09. A CSS-only fix fails on centred rows: at 320/360 it put a bar in front of HOME. A proper fix
+  needs a small script on every page.
+
+Case page for Craftive: her reply ("checking the overall again... will send the detail back")
+is not yet an explicit OK, so the case stays `draft: true`.

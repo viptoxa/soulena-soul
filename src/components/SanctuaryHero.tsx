@@ -57,20 +57,32 @@ export default function SanctuaryHero() {
           />
         </div>
 
-        {/* Navy orb */}
+        {/* Navy orb. On a phone it is the desktop orb scaled up by 78/52.2
+            (x1.494), every size inside it too.
+
+            "If possible try to make it align" (2026-12-17), pointing at her
+            Canva, where the lines form one column: SOUL &, SOUND, SANCTUARY
+            and the longer small line of each pair all run the same width.
+            Measured in the browser, each line's letter-spacing is set so its
+            width matches SOUL & (the widest at no spacing): SOUND 0.061em,
+            SANCTUARY 0.255em, and the small lines are 25% larger than before
+            with 0.38em / 0.36em, which also brings them nearer the Canva's
+            proportion. Every size is in cqw, so the match holds at any width.
+            Letter-spacing also trails the last letter; the equal padding-left
+            puts each line back on the centre. */}
         <div
           className="absolute left-1/2 top-1/2 aspect-square w-[78cqw] -translate-x-1/2 -translate-y-1/2 rounded-full sm:left-[23.9%] sm:top-[7.1%] sm:w-[52.2cqw] sm:translate-x-0 sm:translate-y-0"
           style={{ backgroundImage: SANCTUARY_ORB }}
         >
           <div className="flex h-full w-full flex-col items-center justify-center px-[8%] pb-[3%] text-center">
             <FlowerIcon
-              className="mb-[6.5%] aspect-square w-[5.2cqw] sm:w-[3.3cqw]"
+              className="mb-[6.5%] aspect-square w-[4.93cqw] sm:w-[3.3cqw]"
               style={{ color: SANCTUARY_CREAM }}
               aria-hidden
             />
 
             <p
-              className="text-[1.8cqw] uppercase leading-[1.6] tracking-[0.34em] sm:text-[1.17cqw] sm:tracking-[0.38em]"
+              className="pl-[0.38em] text-[2.19cqw] uppercase leading-[1.6] tracking-[0.38em] sm:text-[1.464cqw]"
               style={{ color: SANCTUARY_CREAM }}
             >
               Curated Private
@@ -80,15 +92,15 @@ export default function SanctuaryHero() {
 
             <h1 className="mb-[7%] mt-[6.5%] font-serif uppercase">
               <span
-                className="block text-[11.5cqw] leading-[0.87] sm:text-[7.5cqw]"
+                className="block text-[11.2cqw] leading-[0.87] sm:text-[7.5cqw]"
                 style={SANCTUARY_GOLD_TEXT}
               >
                 Soul &amp;
                 <br />
-                Sound
+                <span className="pl-[0.061em] tracking-[0.061em]">Sound</span>
               </span>
               <span
-                className="mt-[0.22em] block text-[5.4cqw] leading-none tracking-[0.14em] sm:text-[3.56cqw]"
+                className="mt-[0.22em] block pl-[0.255em] text-[5.32cqw] leading-none tracking-[0.255em] sm:text-[3.56cqw]"
                 style={SANCTUARY_GOLD_TEXT}
               >
                 Sanctuary
@@ -96,7 +108,7 @@ export default function SanctuaryHero() {
             </h1>
 
             <p
-              className="text-[1.8cqw] uppercase leading-[1.6] tracking-[0.34em] sm:text-[1.17cqw] sm:tracking-[0.38em]"
+              className="pl-[0.36em] text-[2.19cqw] uppercase leading-[1.6] tracking-[0.36em] sm:text-[1.464cqw]"
               style={{ color: SANCTUARY_CREAM }}
             >
               For Your Special Day

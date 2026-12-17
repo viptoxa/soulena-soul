@@ -68,8 +68,12 @@ export const PRICING: PricingFamily[] = [
           src: "/images/pkg-palm.png",
           alt: "Line drawing of palms on a beach with the sun over the water",
           // Squarer than the laptop drawing, so capped narrower to keep the
-          // two cards' illustrations the same visual height.
-          maxWidthPx: 84,
+          // two cards' illustrations the same visual height. She asked for it
+          // "a little bit bigger", like the Single Session laptop (2026-12-17):
+          // the file is now her own drawing cropped tight (it used to carry
+          // empty space right and below, which shrank it). At 92px it covers
+          // about the same area as the laptop's visible drawing (~103x66).
+          maxWidthPx: 92,
         },
         priceTHB: 400,
         stripeUrl: "https://buy.stripe.com/aFa5kwga05bX6Vuffx6Na00",

@@ -19,7 +19,7 @@ import {
 const PAGE = "#f4efe5";
 const CARD = "#fafbf2";
 const GOLD = "#cba449";
-const SLATE = "#3a4e5d";
+const SLATE = "#3f4c54"; // one dark ink sitewide (2026-12-17); was #3a4e5d
 const OLIVE = "#635f46";
 const RULE = "#d9d9d9";
 const BADGE_GREEN = "#807b5d";
@@ -85,9 +85,11 @@ function TierCard({ tier, icon, tone }: { tier: PricingTier; icon: FamilyIcon; t
     >
       <FamilyBadge icon={icon} tone={tone} />
 
+      {/* Was a near-black #171512, the "black-black" she asked to even out
+          (2026-12-17); now the same slate as every other dark heading. */}
       <h4
         className="px-5 pb-4 pt-7 text-center font-serif text-[21px] uppercase leading-tight md:text-[24px]"
-        style={{ color: "#171512" }}
+        style={{ color: SLATE }}
       >
         {tier.title}
       </h4>

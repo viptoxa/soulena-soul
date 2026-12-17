@@ -11,8 +11,9 @@ import { BANK, QR_IMAGE } from "@/lib/payment";
  * "could a pop-up appear when they click it, so customers can choose how they
  * want to pay; PromptPay QR, bank transfer, or cash?"
  *
- * Uses a native <dialog> so Escape, the backdrop and focus handling come from
- * the platform instead of being re-implemented.
+ * A native <dialog> opened with showModal() gives the backdrop, the top layer
+ * and inert page behind it. Opening, closing, Escape and the scroll lock are
+ * driven from React state (see the effect below), not from the platform.
  */
 /*
  * There is a PayButton per price — two on /classes, ten on /pricing — and each
@@ -38,6 +39,7 @@ export default function PayButton({
   variant?: "inline" | "block";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const titleId = useId();
@@ -55,6 +57,11 @@ export default function PayButton({
     const el = ref.current;
     if (!el || !open) return;
     if (!el.open) el.showModal();
+    /* showModal() focuses the first control, the close button, and a phone
+       then drew the browser's blue focus frame round it (her "little bug",
+       2026-12-17). The dialog's body takes the focus instead; Tab still
+       reaches the button. */
+    bodyRef.current?.focus({ preventScroll: true });
     openDialogs += 1;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -122,15 +129,28 @@ export default function PayButton({
          * certainly what Soulena meant on 2026-09-09 by "please center-align
          * everything"; centring the copy only fixed half of it.
          */
-        className="m-auto w-[min(560px,92vw)] rounded-3xl border border-brand-olive/15 bg-brand-cream p-0 text-brand-charcoal shadow-2xl backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
+        className="m-auto w-[min(560px,94vw)] rounded-3xl border border-brand-olive/15 bg-brand-cream p-0 text-brand-charcoal shadow-2xl backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
       >
         {/* Centred throughout — her note on the popup was simply "please
             center-align everything" (2026-09-09). The close button leaves the
             flow so the heading can sit on the true centre. */}
-        <div className="relative max-h-[85vh] overflow-y-auto p-6 text-center md:p-8">
+        <div
+          ref={bodyRef}
+          tabIndex={-1}
+          className="relative max-h-[85vh] overflow-y-auto px-4 py-5 text-center outline-none md:p-8"
+        >
           <div>
             <div>
-              <h2 id={titleId} className="font-serif text-[22px] uppercase tracking-wide md:text-[26px]">
+              {/* One line on a phone too (2026-12-17: "PAY?" was dropping to a
+                  line of its own). The size is the dialog's text width (94vw
+                  less 2 x 16px padding) over the line's measured width in em,
+                  so it is as large as one line allows; the card headings below
+                  drop to 16px on a phone so this one still reads as the title.
+                  On a phone the heading starts under the close button. */}
+              <h2
+                id={titleId}
+                className="mt-6 whitespace-nowrap font-serif text-[min(22px,calc((94vw-32px)/18))] uppercase md:mt-0 md:text-[26px] md:tracking-wide"
+              >
                 How would you like to pay?
               </h2>
               <p className="mt-1 text-[14px] text-brand-charcoal/70">{label}</p>
@@ -139,7 +159,7 @@ export default function PayButton({
               type="button"
               onClick={close}
               aria-label="Close"
-              className="absolute right-4 top-4 rounded-full p-2 text-brand-charcoal/60 transition-colors hover:bg-brand-olive/10 hover:text-brand-charcoal md:right-5 md:top-5"
+              className="absolute right-2 top-2 rounded-full p-2 text-brand-charcoal/60 outline-none transition-colors hover:bg-brand-olive/10 hover:text-brand-charcoal focus-visible:ring-2 focus-visible:ring-brand-olive md:right-5 md:top-5"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.6}>
                 <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -150,7 +170,7 @@ export default function PayButton({
           <ul className="mt-6 space-y-4">
             {cards.length > 0 ? (
               <li className="rounded-2xl border border-brand-olive/15 bg-white/70 p-5">
-                <h3 className="font-serif text-[18px] uppercase tracking-wide">Card</h3>
+                <h3 className="font-serif text-[16px] uppercase tracking-wide md:text-[18px]">Card</h3>
                 <p className="mt-1 text-[15px] leading-relaxed text-brand-charcoal/75">
                   Secure online payment through Stripe. You are charged in your own currency.
                 </p>
@@ -171,7 +191,7 @@ export default function PayButton({
             ) : null}
 
             <li className="rounded-2xl border border-brand-olive/15 bg-white/70 p-5">
-              <h3 className="font-serif text-[18px] uppercase tracking-wide">PromptPay QR</h3>
+              <h3 className="font-serif text-[16px] uppercase tracking-wide md:text-[18px]">PromptPay QR</h3>
               <div className="mt-3 flex flex-col items-center gap-4">
                 <div className="relative aspect-square w-[150px] shrink-0 overflow-hidden rounded-xl shadow-sm">
                   <Image src={QR_IMAGE} alt="Soulena Soul PromptPay QR code" fill sizes="150px" className="object-cover" />
@@ -193,7 +213,7 @@ export default function PayButton({
             </li>
 
             <li className="rounded-2xl border border-brand-olive/15 bg-white/70 p-5">
-              <h3 className="font-serif text-[18px] uppercase tracking-wide">Bank transfer</h3>
+              <h3 className="font-serif text-[16px] uppercase tracking-wide md:text-[18px]">Bank transfer</h3>
               <dl className="mt-2 space-y-1.5 text-[15px]">
                 <div>
                   <dt className="text-brand-charcoal/50">{BANK.name}</dt>
@@ -218,7 +238,7 @@ export default function PayButton({
             </li>
 
             <li className="rounded-2xl border border-brand-olive/15 bg-white/70 p-5">
-              <h3 className="font-serif text-[18px] uppercase tracking-wide">Cash</h3>
+              <h3 className="font-serif text-[16px] uppercase tracking-wide md:text-[18px]">Cash</h3>
               <p className="mt-1 text-[15px] leading-relaxed text-brand-charcoal/75">
                 Prefer to keep it simple? You are welcome to pay in cash when you arrive.
               </p>

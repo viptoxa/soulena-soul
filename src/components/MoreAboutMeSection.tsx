@@ -1,11 +1,31 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { FlowerIcon } from "@/components/icons/SocialIcons";
+import CertificateSlider, { type Certificate } from "@/components/CertificateSlider";
 
 // Canva About palette.
 const SLATE = "#3f4c54";
 const MAUVE = "#c393a0";
 const GOLD = "#c7b96e";
+
+// Her three certificates, in the order of the list above them (2026-12-17).
+const CERTIFICATES: Certificate[] = [
+  {
+    src: "/images/cert-1.jpg",
+    title: "RYT-200 Yoga Alliance Registered Yoga Teacher (Hatha Vinyasa)",
+    alt: "Hatha Vinyasa Yoga Teacher Training certificate, Yoga Alliance RYT-200",
+  },
+  {
+    src: "/images/cert-2.jpg",
+    title: "100-Hour Ashtanga Vinyasa Yoga Teacher Training, Anuttara Yogashala, Rishikesh",
+    alt: "Certificate of completion, 100 hours Ashtanga Vinyasa Yoga Teacher Training, Anuttara Yogashala, Rishikesh, India",
+  },
+  {
+    src: "/images/cert-3.jpg",
+    title: "30-Hour Sound Therapy Training, Shantika Sound Healing Academy",
+    alt: "Sound Therapy Teacher Training certificate from the Shantika Sound Healing Academy",
+  },
+];
 
 function Quote({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
@@ -41,7 +61,9 @@ export default function MoreAboutMeSection() {
             sizes="300px"
             className="object-contain"
           />
-          <FlowerIcon className="absolute -left-7 top-8 w-7 h-7" style={{ color: GOLD }} />
+          {/* "A bit bigger" (2026-12-17): w-7 to w-9, the size of the
+              flower she pointed to by Gentle Words. */}
+          <FlowerIcon className="absolute -left-9 top-7 w-9 h-9" style={{ color: GOLD }} />
         </div>
 
         {/* Heading — the script line rides up into the serif one, tilted and
@@ -131,10 +153,18 @@ export default function MoreAboutMeSection() {
             <li>• 100+ yoga classes taught</li>
             <li>• Classes designed for all levels: beginner – intermediate</li>
           </Credential>
+          {/* Her wording of 2026-12-17, with the Rishikesh course added. */}
           <Credential title="Certifications">
-            <li>• RYT-200 Yoga Alliance Certified Teacher (Hatha Vinyasa)</li>
-            <li>• Sound Therapy Training Certificate (30 Hours)</li>
+            <li>• RYT-200 Yoga Alliance Registered Yoga Teacher (Hatha Vinyasa)</li>
+            <li>
+              • 100-Hour Ashtanga Vinyasa Yoga Teacher Training
+              <span className="block pl-3 text-[15px] italic text-brand-charcoal/60 md:text-[16px]">
+                Anuttara Yogashala, Rishikesh, India
+              </span>
+            </li>
+            <li>• 30-Hour Sound Therapy Training Certificate</li>
           </Credential>
+          <CertificateSlider certificates={CERTIFICATES} />
           <Credential title="My Other Teaching Locations">
             <li>
               <strong className="font-medium" style={{ color: SLATE }}>Mandarava Resort &amp; Spa, Phuket</strong>

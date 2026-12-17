@@ -51,7 +51,7 @@ function Frame({
         const active = i === at;
         /*
          * All the slides sit stacked in one box, so they are all "in view" and
-         * lazy loading never kicks in — twenty photos would be fetched on page
+         * lazy loading never kicks in — every photo would be fetched on page
          * load. Only the current frame and its neighbours are mounted.
          */
         const near =

@@ -48,7 +48,8 @@ function DiscountBadge() {
           <span className="mt-1 font-serif text-[26px] italic md:text-[38px]">10%</span>
         </div>
       </div>
-      <p className="mx-auto -mt-1 w-28 text-center text-[8px] italic leading-tight text-white/75 md:-mt-2 md:w-44 md:text-[11px]">
+      {/* One step lower (her note of 2026-12-17): it sat on the ring's letters. */}
+      <p className="mx-auto mt-1 w-28 text-center text-[8px] italic leading-tight text-white/75 md:-mt-1 md:w-44 md:text-[11px]">
         *For Weekend
         <br />
         Beach Classes only

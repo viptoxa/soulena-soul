@@ -5,7 +5,13 @@
   --color-brand-olive-dark: #6b5b3e;
   --color-brand-cream: #f5f0e8;
   --color-brand-cream-dark: #e8e0d0;
-  --color-brand-charcoal: #2d2a26;
+  /*
+   * One dark ink for all text. Soulena (2026-12-17): "some are black-black,
+   * black-brown or black-blue", and the heading she held up as right was
+   * About's MORE ABOUT ME, in this slate. The token was #2d2a26 (the
+   * black-brown); the components that had their own slates now use this too.
+   */
+  --color-brand-charcoal: #3f4c54;
   --color-brand-sage: #7a8b6f;
   --color-brand-sage-light: #9aab8f;
 

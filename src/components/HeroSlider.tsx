@@ -65,7 +65,7 @@ export default function HeroSlider() {
       {/* Content overlay */}
       <div className="relative z-10 flex flex-col items-center justify-center h-full text-white text-center px-4">
         {/* Avatar */}
-        <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white/30 mb-4">
+        <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white/30 mb-6">
           <Image
             src="/images/avatar.jpg"
             alt="Soulena Soul"
@@ -75,8 +75,10 @@ export default function HeroSlider() {
           />
         </div>
 
-        {/* The turn now comes from FlowerIcon itself, so it matches the rest. */}
-        <FlowerIcon className="w-8 h-8 mb-4 opacity-80" />
+        {/* The turn now comes from FlowerIcon itself, so it matches the rest.
+            She asked for it "1 step down" from the avatar (2026-12-17): the
+            space above it grew by a step and the space below it shrank by one. */}
+        <FlowerIcon className="w-8 h-8 mb-3 opacity-80" />
 
         {/* Heading — on a phone it reads better broken after "HELLO," than
             wrapped mid-name, which is where it landed on its own. */}

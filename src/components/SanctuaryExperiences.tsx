@@ -165,6 +165,10 @@ export default function SanctuaryExperiences() {
           </Link>
 
           <div className="flex items-center gap-4">
+            {/* The small pearl used to be 80% opaque, so the big one showed
+                through it. She asked for it solid, wholly in front (2026-12-17);
+                the PNG was rebuilt that way (the big pearl's share of the
+                overlap taken back out, then the small one set to 100%). */}
             <Image
               src="/images/sss-pearls.png"
               alt=""
