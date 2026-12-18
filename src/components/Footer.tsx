@@ -1,8 +1,6 @@
-import { Fragment } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { NAV_LINKS } from "@/lib/constants";
 import { FlowerIcon } from "@/components/icons/SocialIcons";
+import FooterNav from "@/components/FooterNav";
 
 function DiscountBadge() {
   return (
@@ -88,26 +86,8 @@ export default function Footer() {
           <DiscountBadge />
         </div>
 
-        {/* Navigation */}
-        {/* Centred with "|" between the items, which she thought would read as
-            more polished than the underlined left-aligned row (2026-09-09). */}
-        <nav className="mt-16 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 md:mt-28 md:gap-x-4">
-          {NAV_LINKS.map((link, i) => (
-            <Fragment key={link.href}>
-              {i > 0 ? (
-                <span aria-hidden className="text-sm text-white/40 md:text-base">
-                  |
-                </span>
-              ) : null}
-              <Link
-                href={link.href}
-                className="text-sm uppercase tracking-wider text-white/90 transition-colors hover:text-white md:text-base"
-              >
-                {link.label}
-              </Link>
-            </Fragment>
-          ))}
-        </nav>
+        {/* Navigation: centred, "|" between the items (FooterNav) */}
+        <FooterNav />
 
         {/* Tagline rule */}
         <div className="mt-8 flex items-center gap-4">

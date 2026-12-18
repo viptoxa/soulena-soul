@@ -354,3 +354,16 @@ Review pass before pushing (one code critic, one critic against her PDF), and wh
 
 Case page for Craftive: her reply ("checking the overall again... will send the detail back")
 is not yet an explicit OK, so the case stays `draft: true`.
+
+## 2026-12-18: footer nav "|" fixed, Craftive case live
+
+- Footer nav (`FooterNav.tsx`, client): every bar is drawn in the gap to the left of its item, absolutely
+  positioned, so it takes no layout space. A small script (`ResizeObserver` on the nav and the items) hides
+  the bar of any item that starts a wrapped line. Hiding a bar changes no width, so the wrap it was
+  measured on stays the same. Measured against the live site before the change: the stray bar showed at
+  every width up to 768 (end of a row), and it pushed the rows 8px off centre. After: no stray bar from
+  320 to 1440, rows centred, the same wrap (3/2/2 at 320-360, 4/3 at 375-414, 6/1 at 768, one row from
+  1024), the gap 29px / 37px as before (28.7 / 37.3), the bar within 0.5px of the text's middle. Before and
+  after picture: `docs/previews/footer-nav-before-after.png` (local, git-excluded).
+- Craftive case page published on her OK of 2026-12-18: https://craftive.dev/work/soulena-soul
+  (Craftive repo `3c37bb0`).
